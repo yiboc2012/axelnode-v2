@@ -1,0 +1,270 @@
+{
+ "parts": {
+  "rack": {
+   "file": "parts/rack.stl",
+   "size_mm": [
+    198.0,
+    17.5,
+    14.0
+   ],
+   "volume_cm3": 28.7,
+   "watertight": true,
+   "fits_220_bed": true,
+   "orientation": "as installed, flat; teeth form in every layer. Fits diagonally-free on a 220 bed"
+  },
+  "pinion": {
+   "file": "parts/pinion.stl",
+   "size_mm": [
+    56.0,
+    55.7,
+    22.5
+   ],
+   "volume_cm3": 40.1,
+   "watertight": true,
+   "fits_220_bed": true,
+   "orientation": "as installed: teeth down, horn pocket facing up"
+  },
+  "rack_housing": {
+   "file": "parts/rack_housing.stl",
+   "size_mm": [
+    100.6,
+    112.0,
+    49.0
+   ],
+   "volume_cm3": 124.3,
+   "watertight": true,
+   "fits_220_bed": true,
+   "orientation": "as installed: channel floor on the bed, rail cradle opening up. Support only the nut slots if your slicer asks"
+  },
+  "rail_clamp_cap_1": {
+   "file": "parts/rail_clamp_cap_1.stl",
+   "size_mm": [
+    39.2,
+    18.0,
+    19.1
+   ],
+   "volume_cm3": 8.2,
+   "watertight": true,
+   "fits_220_bed": true,
+   "orientation": "upside down: flat top on the bed, cradle opening up; no supports"
+  },
+  "rail_clamp_cap_2": {
+   "file": "parts/rail_clamp_cap_2.stl",
+   "size_mm": [
+    39.2,
+    18.0,
+    19.1
+   ],
+   "volume_cm3": 8.2,
+   "watertight": true,
+   "fits_220_bed": true,
+   "orientation": "upside down: flat top on the bed, cradle opening up; no supports"
+  },
+  "servo_mount": {
+   "file": "parts/servo_mount.stl",
+   "size_mm": [
+    77.4,
+    112.0,
+    52.0
+   ],
+   "volume_cm3": 40.8,
+   "watertight": true,
+   "fits_220_bed": true,
+   "orientation": "as installed: deck on the bed, fences and strap posts up; no supports"
+  },
+  "servo_strap": {
+   "file": "parts/servo_strap.stl",
+   "size_mm": [
+    60.6,
+    14.0,
+    6.0
+   ],
+   "volume_cm3": 4.8,
+   "watertight": true,
+   "fits_220_bed": true,
+   "orientation": "flat"
+  },
+  "steering_arm_L": {
+   "file": "parts/steering_arm_L.stl",
+   "size_mm": [
+    68.0,
+    79.8,
+    19.0
+   ],
+   "volume_cm3": 28.9,
+   "watertight": true,
+   "fits_220_bed": true,
+   "orientation": "as installed: block on the bed; supports from the build plate under the arm beam and tip (5.5 mm gap)"
+  },
+  "steering_arm_R": {
+   "file": "parts/steering_arm_R.stl",
+   "size_mm": [
+    68.0,
+    79.8,
+    19.0
+   ],
+   "volume_cm3": 28.9,
+   "watertight": true,
+   "fits_220_bed": true,
+   "orientation": "as installed: block on the bed; supports from the build plate under the arm beam and tip (5.5 mm gap)"
+  },
+  "tie_rod_end_L_arm": {
+   "file": "parts/tie_rod_end_L_arm.stl",
+   "size_mm": [
+    34.4,
+    16.0,
+    8.0
+   ],
+   "volume_cm3": 3.0,
+   "watertight": true,
+   "fits_220_bed": true,
+   "orientation": "flat, nut slot facing up"
+  },
+  "tie_rod_end_L_rack": {
+   "file": "parts/tie_rod_end_L_rack.stl",
+   "size_mm": [
+    34.4,
+    16.0,
+    8.0
+   ],
+   "volume_cm3": 3.0,
+   "watertight": true,
+   "fits_220_bed": true,
+   "orientation": "flat, nut slot facing up"
+  },
+  "tie_rod_end_R_arm": {
+   "file": "parts/tie_rod_end_R_arm.stl",
+   "size_mm": [
+    34.4,
+    16.0,
+    8.0
+   ],
+   "volume_cm3": 3.0,
+   "watertight": true,
+   "fits_220_bed": true,
+   "orientation": "flat, nut slot facing up"
+  },
+  "tie_rod_end_R_rack": {
+   "file": "parts/tie_rod_end_R_rack.stl",
+   "size_mm": [
+    34.4,
+    16.0,
+    8.0
+   ],
+   "volume_cm3": 3.0,
+   "watertight": true,
+   "fits_220_bed": true,
+   "orientation": "flat, nut slot facing up"
+  },
+  "fork_drill_jig": {
+   "file": "parts/fork_drill_jig.stl",
+   "size_mm": [
+    34.0,
+    81.0,
+    18.4
+   ],
+   "volume_cm3": 28.0,
+   "watertight": true,
+   "fits_220_bed": true,
+   "orientation": "upside down: all four pieces share a flat top; no supports"
+  }
+ },
+ "tests": {
+  "T1_channel_slice": {
+   "file": "tests/T1_channel_slice.stl",
+   "size_mm": [
+    22.0,
+    30.0,
+    25.0
+   ],
+   "volume_cm3": 7.5,
+   "watertight": true,
+   "fits_220_bed": true,
+   "orientation": "as installed; slide T1_rack_slice through it"
+  },
+  "T1_rack_slice": {
+   "file": "tests/T1_rack_slice.stl",
+   "size_mm": [
+    14.5,
+    40.0,
+    14.0
+   ],
+   "volume_cm3": 6.8,
+   "watertight": true,
+   "fits_220_bed": true,
+   "orientation": "flat, as installed"
+  },
+  "T2_gear_mesh_jig": {
+   "file": "tests/T2_gear_mesh_jig.stl",
+   "size_mm": [
+    80.5,
+    80.0,
+    12.0
+   ],
+   "volume_cm3": 30.4,
+   "watertight": true,
+   "fits_220_bed": true,
+   "orientation": "flat; M3 bolt up through the hole as the pinion axle, rack slice in the slot"
+  },
+  "T3_horn_pocket": {
+   "file": "tests/T3_horn_pocket.stl",
+   "size_mm": [
+    44.0,
+    44.0,
+    6.0
+   ],
+   "volume_cm3": 7.6,
+   "watertight": true,
+   "fits_220_bed": true,
+   "orientation": "pocket facing up"
+  },
+  "T4_fork_block_gauge": {
+   "file": "tests/T4_fork_block_gauge.stl",
+   "size_mm": [
+    62.6,
+    8.0,
+    15.7
+   ],
+   "volume_cm3": 6.0,
+   "watertight": true,
+   "fits_220_bed": true,
+   "orientation": "flat on its 8 mm face"
+  },
+  "T5_tube_saddle_slice": {
+   "file": "tests/T5_tube_saddle_slice.stl",
+   "size_mm": [
+    40.2,
+    10.0,
+    29.2
+   ],
+   "volume_cm3": 8.0,
+   "watertight": true,
+   "fits_220_bed": true,
+   "orientation": "as installed, cradle up"
+  },
+  "T5_tube_cap_slice": {
+   "file": "tests/T5_tube_cap_slice.stl",
+   "size_mm": [
+    39.2,
+    10.0,
+    19.1
+   ],
+   "volume_cm3": 4.3,
+   "watertight": true,
+   "fits_220_bed": true,
+   "orientation": "upside down, cradle up"
+  },
+  "T6_servo_footprint": {
+   "file": "tests/T6_servo_footprint.stl",
+   "size_mm": [
+    77.4,
+    112.0,
+    9.0
+   ],
+   "volume_cm3": 31.4,
+   "watertight": true,
+   "fits_220_bed": true,
+   "orientation": "deck on the bed"
+  }
+ }
+}

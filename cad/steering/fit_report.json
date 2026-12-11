@@ -1,0 +1,987 @@
+{
+ "cart": {
+  "stem_x": 453.7,
+  "stem_y": 242.7,
+  "wheelbase_stem_to_rear_axle": 820.4,
+  "link_plane_z": [
+   207.0,
+   215.0
+  ],
+  "rack_z": [
+   202.0,
+   216.0
+  ]
+ },
+ "A": {
+  "parts": {
+   "pinion": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 4130,
+    "size": [
+     56.0,
+     55.7,
+     22.5
+    ]
+   },
+   "rack": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 2116,
+    "size": [
+     17.5,
+     198.0,
+     14.0
+    ]
+   },
+   "rack_housing": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 5460,
+    "size": [
+     100.6,
+     112.0,
+     49.0
+    ]
+   },
+   "rail_clamp_cap_1": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 708,
+    "size": [
+     39.2,
+     18.0,
+     19.1
+    ]
+   },
+   "rail_clamp_cap_2": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 708,
+    "size": [
+     39.2,
+     18.0,
+     19.1
+    ]
+   },
+   "servo_mount": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 3708,
+    "size": [
+     77.4,
+     112.0,
+     52.0
+    ]
+   },
+   "servo_strap": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 4932,
+    "size": [
+     14.0,
+     60.6,
+     6.0
+    ]
+   },
+   "steering_arm_L": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1616,
+    "size": [
+     68.0,
+     79.8,
+     19.0
+    ]
+   },
+   "steering_arm_R": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1616,
+    "size": [
+     68.0,
+     79.8,
+     19.0
+    ]
+   },
+   "tie_rod_end_L_arm": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1096,
+    "size": [
+     16.0,
+     34.4,
+     8.0
+    ]
+   },
+   "tie_rod_end_L_rack": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1096,
+    "size": [
+     16.0,
+     34.4,
+     8.0
+    ]
+   },
+   "tie_rod_end_R_arm": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1096,
+    "size": [
+     16.0,
+     34.4,
+     8.0
+    ]
+   },
+   "tie_rod_end_R_rack": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1096,
+    "size": [
+     16.0,
+     34.4,
+     8.0
+    ]
+   },
+   "fork_drill_jig": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1404,
+    "size": [
+     34.0,
+     81.0,
+     18.4
+    ]
+   }
+  },
+  "invalid": [],
+  "fit": {
+   "angles": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     17.3,
+     15.4,
+     14.1
+    ],
+    [
+     34.6,
+     33.3,
+     27.4
+    ],
+    [
+     -17.3,
+     -14.1,
+     -15.4
+    ],
+    [
+     -34.6,
+     -27.4,
+     -33.3
+    ]
+   ],
+   "clashes": [],
+   "near": [
+    [
+     0.0,
+     "steering_arm_L",
+     "tie_rod_L",
+     2.0
+    ],
+    [
+     17.3,
+     "steering_arm_L",
+     "tie_rod_L",
+     2.0
+    ],
+    [
+     34.6,
+     "steering_arm_L",
+     "tie_rod_L",
+     2.0
+    ],
+    [
+     34.6,
+     "steering_arm_L",
+     "cart_CornerBlocks",
+     1.59
+    ],
+    [
+     -17.3,
+     "steering_arm_L",
+     "tie_rod_L",
+     2.0
+    ],
+    [
+     -34.6,
+     "steering_arm_L",
+     "tie_rod_L",
+     2.0
+    ],
+    [
+     -34.6,
+     "steering_arm_R",
+     "cart_CornerBlocks",
+     1.59
+    ]
+   ],
+   "mesh_overlap": 0.0
+  },
+  "hardware": [
+   "2x M5 threaded rod, 171 mm (tie rods; adjust length to toe)",
+   "4x M5 nuts (captive, in tie rod ends) + 4x M5 jam nuts",
+   "2x M5 x 30 (arm tips) + 2x M5 x 25 (rack ends) pivot bolts, nylock nuts, washers",
+   "4x M4 x 80 bolts + nylock nuts + washers, arm blocks through fork cheeks",
+   "1x M3 (or M4) screw ~30 mm, pinion through horn into the spline",
+   "2x M4 x 35 bolts + nuts per rail clamp (4 total)",
+   "8x M4 x 16 screws, deck to housing (tap 3.4 holes or heat-set inserts)"
+  ],
+  "servo_sweep_deg": 76.3,
+  "rack_travel_mm": 34.6,
+  "pinion_pitch_radius": 26.0,
+  "ackermann_worst_error_deg": 1.84,
+  "arm_angle_deg": 30.0,
+  "tie_rod_eye_to_eye": 190.8
+ },
+ "B": {
+  "parts": {
+   "pinion": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 4130,
+    "size": [
+     56.0,
+     55.7,
+     22.5
+    ]
+   },
+   "rack_housing": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 4292,
+    "size": [
+     84.0,
+     108.0,
+     52.5
+    ]
+   },
+   "rail_clamp_cap_1": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 708,
+    "size": [
+     39.2,
+     18.0,
+     19.1
+    ]
+   },
+   "rail_clamp_cap_2": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 708,
+    "size": [
+     39.2,
+     18.0,
+     19.1
+    ]
+   },
+   "servo_mount": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 2352,
+    "size": [
+     75.5,
+     113.0,
+     52.0
+    ]
+   },
+   "servo_strap": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 4932,
+    "size": [
+     60.6,
+     14.0,
+     6.0
+    ]
+   },
+   "steering_arm_L": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1604,
+    "size": [
+     64.0,
+     62.6,
+     19.0
+    ]
+   },
+   "steering_arm_R": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1604,
+    "size": [
+     64.0,
+     62.6,
+     19.0
+    ]
+   },
+   "tie_bar_centre_rack": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1708,
+    "size": [
+     14.5,
+     200.0,
+     14.0
+    ]
+   },
+   "tie_bar_end_L": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 896,
+    "size": [
+     29.1,
+     176.7,
+     8.0
+    ]
+   },
+   "tie_bar_end_R": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 896,
+    "size": [
+     29.1,
+     176.7,
+     8.0
+    ]
+   },
+   "fork_drill_jig": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1404,
+    "size": [
+     34.0,
+     81.0,
+     18.4
+    ]
+   }
+  },
+  "invalid": [],
+  "fit": {
+   "angles": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     17.7,
+     15.8,
+     15.8
+    ],
+    [
+     35.5,
+     33.1,
+     33.1
+    ],
+    [
+     -17.7,
+     -15.8,
+     -15.8
+    ],
+    [
+     -35.5,
+     -33.1,
+     -33.1
+    ]
+   ],
+   "clashes": [],
+   "near": [
+    [
+     35.5,
+     "steering_arm_L",
+     "cart_CornerBlocks",
+     1.59
+    ],
+    [
+     35.5,
+     "tie_bar_end_R",
+     "rack_housing",
+     0.5
+    ],
+    [
+     -35.5,
+     "steering_arm_R",
+     "cart_CornerBlocks",
+     1.59
+    ],
+    [
+     -35.5,
+     "tie_bar_end_L",
+     "rack_housing",
+     0.5
+    ]
+   ],
+   "mesh_overlap": 0.0
+  },
+  "hardware": [
+   "2x M5 x 35 pins (arm tip down through the bar slot) + nylock nuts + washers",
+   "4x M4 x 80 bolts + nylock nuts + washers, arm blocks through fork cheeks",
+   "4x M4 x 20 bolts + nuts, bar lap joints",
+   "2x M4 x 35 bolts + nuts per rail clamp (4 total)",
+   "4x M4 x 16 screws, deck to housing",
+   "1x M3 (or M4) screw ~30 mm, pinion through horn into the spline"
+  ],
+  "servo_sweep_deg": 78.2,
+  "rack_travel_mm": 35.5,
+  "pinion_pitch_radius": 26.0,
+  "ackermann_worst_error_deg": null,
+  "arm_angle_deg": 0.0,
+  "tie_rod_eye_to_eye": null
+ },
+ "C": {
+  "parts": {
+   "pinion": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 4130,
+    "size": [
+     56.0,
+     55.7,
+     22.5
+    ]
+   },
+   "rack_carriage": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 3764,
+    "size": [
+     66.0,
+     124.0,
+     20.0
+    ]
+   },
+   "rail_clamp_cap_1": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 708,
+    "size": [
+     39.2,
+     12.0,
+     19.1
+    ]
+   },
+   "rail_clamp_cap_2": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 708,
+    "size": [
+     39.2,
+     12.0,
+     19.1
+    ]
+   },
+   "rod_bracket_L": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 3584,
+    "size": [
+     75.1,
+     12.0,
+     46.5
+    ]
+   },
+   "rod_bracket_R": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 3584,
+    "size": [
+     75.1,
+     12.0,
+     46.5
+    ]
+   },
+   "servo_mount": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 2016,
+    "size": [
+     131.0,
+     232.0,
+     52.0
+    ]
+   },
+   "servo_strap": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 4932,
+    "size": [
+     60.6,
+     14.0,
+     6.0
+    ]
+   },
+   "steering_arm_L": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1616,
+    "size": [
+     68.0,
+     79.8,
+     19.0
+    ]
+   },
+   "steering_arm_R": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1616,
+    "size": [
+     68.0,
+     79.8,
+     19.0
+    ]
+   },
+   "tie_rod_end_L_arm": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1096,
+    "size": [
+     16.0,
+     34.3,
+     8.0
+    ]
+   },
+   "tie_rod_end_L_rack": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1096,
+    "size": [
+     16.0,
+     34.3,
+     8.0
+    ]
+   },
+   "tie_rod_end_R_arm": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1096,
+    "size": [
+     16.0,
+     34.3,
+     8.0
+    ]
+   },
+   "tie_rod_end_R_rack": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1096,
+    "size": [
+     16.0,
+     34.3,
+     8.0
+    ]
+   },
+   "fork_drill_jig": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1404,
+    "size": [
+     34.0,
+     81.0,
+     18.4
+    ]
+   }
+  },
+  "invalid": [],
+  "fit": {
+   "angles": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     17.0,
+     15.3,
+     13.8
+    ],
+    [
+     34.0,
+     33.5,
+     27.0
+    ],
+    [
+     -17.0,
+     -13.8,
+     -15.3
+    ],
+    [
+     -34.0,
+     -27.0,
+     -33.5
+    ]
+   ],
+   "clashes": [],
+   "near": [
+    [
+     0.0,
+     "steering_arm_L",
+     "tie_rod_L",
+     2.0
+    ],
+    [
+     0.0,
+     "tie_rod_L",
+     "rack_carriage",
+     2.0
+    ],
+    [
+     17.0,
+     "steering_arm_L",
+     "tie_rod_L",
+     2.0
+    ],
+    [
+     17.0,
+     "tie_rod_L",
+     "rack_carriage",
+     2.0
+    ],
+    [
+     34.0,
+     "steering_arm_L",
+     "tie_rod_L",
+     2.0
+    ],
+    [
+     34.0,
+     "steering_arm_L",
+     "cart_CornerBlocks",
+     1.59
+    ],
+    [
+     34.0,
+     "tie_rod_L",
+     "rack_carriage",
+     2.0
+    ],
+    [
+     -17.0,
+     "steering_arm_L",
+     "tie_rod_L",
+     2.0
+    ],
+    [
+     -17.0,
+     "tie_rod_L",
+     "rack_carriage",
+     2.0
+    ],
+    [
+     -34.0,
+     "steering_arm_L",
+     "tie_rod_L",
+     2.0
+    ],
+    [
+     -34.0,
+     "tie_rod_L",
+     "rack_carriage",
+     2.0
+    ],
+    [
+     -34.0,
+     "steering_arm_R",
+     "cart_CornerBlocks",
+     1.59
+    ]
+   ],
+   "mesh_overlap": 0.0
+  },
+  "hardware": [
+   "2x M5 threaded rod, 207 mm (tie rods; adjust length to toe)",
+   "4x M5 nuts (captive, in tie rod ends) + 4x M5 jam nuts",
+   "2x M5 x 30 (arm tips) + 2x M5 x 25 (rack ends) pivot bolts, nylock nuts, washers",
+   "4x M4 x 80 bolts + nylock nuts + washers, arm blocks through fork cheeks",
+   "1x M3 (or M4) screw ~30 mm, pinion through horn into the spline",
+   "2x 8 mm smooth rod, 232 mm",
+   "4x LM8UU linear bearings",
+   "2x M3 set screws per bracket",
+   "2x M4 x 35 bolts + nuts per rail clamp (4 total)",
+   "4x M4 x 16 screws, deck to brackets"
+  ],
+  "servo_sweep_deg": 74.8,
+  "rack_travel_mm": 34.0,
+  "pinion_pitch_radius": 26.0,
+  "ackermann_worst_error_deg": 1.38,
+  "arm_angle_deg": 30.0,
+  "tie_rod_eye_to_eye": 226.7
+ },
+ "D": {
+  "parts": {
+   "pinion": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 4130,
+    "size": [
+     56.0,
+     55.7,
+     22.5
+    ]
+   },
+   "rack": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 2116,
+    "size": [
+     16.2,
+     198.0,
+     14.0
+    ]
+   },
+   "rack_housing": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1960,
+    "size": [
+     45.4,
+     108.0,
+     54.5
+    ]
+   },
+   "servo_mount": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 2388,
+    "size": [
+     75.5,
+     113.0,
+     52.0
+    ]
+   },
+   "servo_strap": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 4932,
+    "size": [
+     60.6,
+     14.0,
+     6.0
+    ]
+   },
+   "steering_arm_L": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1604,
+    "size": [
+     52.8,
+     62.6,
+     19.0
+    ]
+   },
+   "steering_arm_R": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1604,
+    "size": [
+     52.8,
+     62.6,
+     19.0
+    ]
+   },
+   "tie_rod_end_L_arm": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1096,
+    "size": [
+     19.3,
+     34.7,
+     8.0
+    ]
+   },
+   "tie_rod_end_L_rack": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1096,
+    "size": [
+     19.3,
+     34.7,
+     8.0
+    ]
+   },
+   "tie_rod_end_R_arm": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1096,
+    "size": [
+     19.3,
+     34.7,
+     8.0
+    ]
+   },
+   "tie_rod_end_R_rack": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1096,
+    "size": [
+     19.3,
+     34.7,
+     8.0
+    ]
+   },
+   "fork_drill_jig": {
+    "solid": true,
+    "non_manifold": false,
+    "facets": 1404,
+    "size": [
+     34.0,
+     81.0,
+     18.4
+    ]
+   }
+  },
+  "invalid": [],
+  "fit": {
+   "angles": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.5,
+     -13.4,
+     -15.1
+    ],
+    [
+     25.0,
+     -26.2,
+     -36.7
+    ],
+    [
+     -12.5,
+     15.1,
+     13.4
+    ],
+    [
+     -25.0,
+     36.7,
+     26.2
+    ]
+   ],
+   "clashes": [],
+   "near": [
+    [
+     0.0,
+     "steering_arm_L",
+     "tie_rod_L",
+     2.0
+    ],
+    [
+     0.0,
+     "steering_arm_R",
+     "tie_rod_R",
+     2.0
+    ],
+    [
+     0.0,
+     "tie_rod_R",
+     "rack",
+     2.0
+    ],
+    [
+     12.5,
+     "steering_arm_L",
+     "tie_rod_L",
+     2.0
+    ],
+    [
+     12.5,
+     "steering_arm_R",
+     "tie_rod_R",
+     2.0
+    ],
+    [
+     12.5,
+     "tie_rod_R",
+     "rack",
+     2.0
+    ],
+    [
+     25.0,
+     "steering_arm_L",
+     "tie_rod_L",
+     2.0
+    ],
+    [
+     25.0,
+     "steering_arm_R",
+     "tie_rod_R",
+     2.0
+    ],
+    [
+     25.0,
+     "tie_rod_R",
+     "rack",
+     2.0
+    ],
+    [
+     -12.5,
+     "steering_arm_L",
+     "tie_rod_L",
+     2.0
+    ],
+    [
+     -12.5,
+     "steering_arm_R",
+     "tie_rod_R",
+     2.0
+    ],
+    [
+     -12.5,
+     "tie_rod_R",
+     "rack",
+     2.0
+    ],
+    [
+     -25.0,
+     "steering_arm_L",
+     "tie_rod_L",
+     2.0
+    ],
+    [
+     -25.0,
+     "steering_arm_R",
+     "tie_rod_R",
+     2.0
+    ],
+    [
+     -25.0,
+     "tie_rod_R",
+     "rack",
+     2.0
+    ]
+   ],
+   "mesh_overlap": 0.0
+  },
+  "hardware": [
+   "2x M5 threaded rod, 124 mm (tie rods; adjust length to toe)",
+   "4x M5 nuts (captive, in tie rod ends) + 4x M5 jam nuts",
+   "2x M5 x 30 (arm tips) + 2x M5 x 25 (rack ends) pivot bolts, nylock nuts, washers",
+   "4x M4 x 80 bolts + nylock nuts + washers, arm blocks through fork cheeks",
+   "4x heavy zip ties (4.8 mm) around the floor cross tube",
+   "4x M4 x 16 screws, deck to housing",
+   "1x M3 (or M4) screw ~30 mm, pinion through horn into the spline"
+  ],
+  "servo_sweep_deg": 55.1,
+  "rack_travel_mm": 25.0,
+  "pinion_pitch_radius": 26.0,
+  "ackermann_worst_error_deg": 0.31,
+  "arm_angle_deg": -12.0,
+  "tie_rod_eye_to_eye": 144.4
+ }
+}
