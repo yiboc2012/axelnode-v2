@@ -16,9 +16,9 @@ import MeshPart
 import Part
 from FreeCAD import Vector as V
 
-HERE = "/Users/andrewpark/Student Projects/kevin_cart/cad/steering"
+HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(HERE, "build_steering.py")).read().replace("\nmain()\n", "\n")
-S = {"__name__": "steering"}
+S = {"__name__": "steering", "__file__": os.path.join(HERE, "build_steering.py")}
 exec(compile(src, "build_steering.py", "exec"), S)
 
 OUT = os.path.join(HERE, "A_front_rack_ackermann", "print")
@@ -43,6 +43,14 @@ def lay_long_side_x(shape):
     bb = s.BoundBox
     if bb.YLength > bb.XLength:
         s.rotate(V(bb.Center.x, bb.Center.y, 0), V(0, 0, 1), 90)
+    return s
+
+
+def face_down(shape, side):
+    """Lay a fork side plate on its outer face (the face away from the fork)."""
+    s = shape.copy()
+    bb = s.BoundBox
+    s.rotate(V(bb.Center.x, bb.Center.y, bb.Center.z), V(1, 0, 0), -90 if side > 0 else 90)
     return s
 
 
@@ -74,8 +82,8 @@ orient = {
     "rail_clamp_cap_2": (flip_x, "upside down: flat top on the bed, cradle opening up; no supports"),
     "servo_mount": (lambda s: s, "as installed: deck on the bed, fences and strap posts up; no supports"),
     "servo_strap": (lambda s: lay_long_side_x(s), "flat"),
-    "steering_arm_L": (lambda s: s, "as installed: block on the bed; supports from the build plate under the arm beam and tip (5.5 mm gap)"),
-    "steering_arm_R": (lambda s: s, "as installed: block on the bed; supports from the build plate under the arm beam and tip (5.5 mm gap)"),
+    "steering_arm_L": (lambda s: lay_long_side_x(face_down(s, +1)), "on its side: the face away from the fork on the bed; no supports"),
+    "steering_arm_R": (lambda s: lay_long_side_x(face_down(s, -1)), "on its side: the face away from the fork on the bed; no supports"),
     "tie_rod_end_L_arm": (lambda s: lay_long_side_x(s), "flat, nut slot facing up"),
     "tie_rod_end_L_rack": (lambda s: lay_long_side_x(s), "flat, nut slot facing up"),
     "tie_rod_end_R_arm": (lambda s: lay_long_side_x(s), "flat, nut slot facing up"),
@@ -83,8 +91,9 @@ orient = {
 }
 for name, (fn, how) in orient.items():
     report["parts"][name] = export(fn(P[name]), parts_dir, name, how)
-report["parts"]["fork_drill_jig"] = export(flip_x(S["make_drill_jig"]()), parts_dir, "fork_drill_jig",
-                                           "upside down: all four pieces share a flat top; no supports")
+for stale in ("fork_drill_jig.stl",):
+    if os.path.exists(os.path.join(parts_dir, stale)):
+        os.remove(os.path.join(parts_dir, stale))
 
 # --- test coupons --------------------------------------------------------------------
 m = S["GEAR"]["module"]
@@ -94,11 +103,16 @@ RACK_Z = S["RACK_Z"]
 housing = P["rack_housing"]
 hb = housing.BoundBox
 
-# T1: 30 mm of the rack channel (with a little of the end lip) and a 40 mm rack slice.
-chan_slice = housing.common(box(pitch_x - 8.0, hb.XMax + 1, -36.0, -6.0, hb.ZMin - 1, RACK_Z[1] + 10))
+# T1: one end tunnel of the rack channel plus a little of the open middle, and a 40 mm
+# rack slice.
+chan_slice = housing.common(box(pitch_x - 8.0, hb.XMax + 1, -50.0, -26.0, hb.ZMin - 1, RACK_Z[1] + 10))
 rack_slice = P["rack"].common(box(pitch_x - 10, pitch_x + 30, -20.0, 20.0, RACK_Z[0] - 1, RACK_Z[1] + 1))
 report["tests"]["T1_channel_slice"] = export(chan_slice, tests_dir, "T1_channel_slice", "as installed; slide T1_rack_slice through it")
 report["tests"]["T1_rack_slice"] = export(rack_slice, tests_dir, "T1_rack_slice", "flat, as installed")
+# The rack's end, with its pivot boss: it must pass through the same tunnel.
+rk = P["rack"].BoundBox
+rack_end = P["rack"].common(box(rk.XMin - 1, rk.XMax + 1, rk.YMax - 30.0, rk.YMax + 1, rk.ZMin - 1, rk.ZMax + 1))
+report["tests"]["T1_rack_end"] = export(rack_end, tests_dir, "T1_rack_end", "flat, as installed; push it through the channel slice too")
 
 # T2: gear mesh jig. A plate with an M3 axle hole for the pinion and a slot that holds the
 # T1 rack slice at the real centre distance. Uses the real pinion.
@@ -121,13 +135,15 @@ pb = pin.BoundBox
 horn_ring = pin.common(box(pb.XMin - 1, pb.XMax + 1, pb.YMin - 1, pb.YMax + 1, pb.ZMax - 6.0, pb.ZMax + 1))
 report["tests"]["T3_horn_pocket"] = export(horn_ring, tests_dir, "T3_horn_pocket", "pocket facing up")
 
-# T4: an 8 mm slice of the arm block through the bolt holes; push it into the fork under
-# the top plate to check the width between the cheeks and where the holes land.
-arm = P["steering_arm_L"]
-stem_x, stem_y = S["STEM_X"], S["STEM_Y"]
-gauge = arm.common(box(stem_x + 15.0, stem_x + 23.0, stem_y - 40, stem_y + 40, 0, 400))
-report["tests"]["T4_fork_block_gauge"] = export(lay_long_side_x(gauge), tests_dir, "T4_fork_block_gauge",
-                                                "flat on its 8 mm face")
+# T4: flat template of the fork side plate with its two bolt holes. Hold it against the
+# outside of the fork with the bolts through: both holes should line up.
+tmpl = S["make_fork_plate_template"](c["linkage"])
+tb = tmpl.BoundBox
+tmpl.rotate(V(tb.Center.x, tb.Center.y, tb.Center.z), V(1, 0, 0), 90)
+for stale in ("T4_fork_block_gauge.stl",):
+    if os.path.exists(os.path.join(tests_dir, stale)):
+        os.remove(os.path.join(tests_dir, stale))
+report["tests"]["T4_fork_plate_template"] = export(tmpl, tests_dir, "T4_fork_plate_template", "flat, 3 mm")
 
 # T5: 10 mm slices of the front-tube saddle and its cap, to check the tube pocket.
 xr, zr, rw, rh = S["FRONT_RAIL"]

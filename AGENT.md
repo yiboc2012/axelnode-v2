@@ -14,17 +14,21 @@ and the Raspberry Pi code (`rpi/`). The CAD lives alongside it.
 
 ## Where the CAD lives
 
-- **Working copy (current):** `../cad/` next to this repo, i.e. `kevin_cart/cad/`.
+- **`cad/` in this repo:** synced from the working copy on 2026-12-10 and current as of then.
   - `build_kart_model.py`: parametric model of the cart. All dimensions are in its `DIMS` table, each tagged with how it was obtained.
   - `steering/build_steering.py`: steering designs, fit checks, STL export.
   - `steering/make_print_pack.py`: print-ready parts and test coupons for design A.
-- **`cad/` in this repo:** a snapshot from 2026-12-03. **It is out of date.** It is missing the
-  fixes listed under "Test print history" below. Don't build from it without syncing it first.
-- **`../kart_model.FCStd`:** the original mesh scans. Never modify it.
-- **Clean model:** `../kart_model_clean.FCStd` / `.step`, built by `build_kart_model.py`.
-- **Running the scripts** (FreeCAD 1.1, macOS):
-  `/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd cad/steering/build_steering.py`,
-  then `.../freecadcmd cad/steering/make_print_pack.py`.
+- **Working copy:** `kevin_cart/cad/` on the owner's Mac, next to this repo. It's where changes
+  are made first and then synced here. If the two differ, ask which is newer.
+- **Clean model:** `kart_model_clean.FCStd` / `.step` at this repo's root, built by `build_kart_model.py`.
+- **Original scans:** `kart_model.FCStd` is only in the owner's project folder, not in this repo. Never modify it.
+  The scripts run without it; they just skip embedding the scan reference meshes.
+- **Paths:** the scripts find their files relative to their own location, so they run from any
+  checkout. They write their outputs (STLs, `fit_report.json`, the clean model) back into it.
+- **Running the scripts** (FreeCAD 1.1; on macOS `freecadcmd` is
+  `/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd`), from this repo's root:
+  `freecadcmd cad/steering/build_steering.py`, then `freecadcmd cad/steering/make_print_pack.py`.
+  `freecadcmd cad/build_kart_model.py` rebuilds the clean cart model.
   - `build_steering.py` sweeps every design through full lock against the cart and writes
     `fit_report.json` (clashes, near misses, gear overlap, watertight STLs).
   - Setting `STEER_ONLY=A` rebuilds one design, but it also rewrites `fit_report.json` and
@@ -64,7 +68,13 @@ Millimetres. Origin is the centre of the cart at floor level:
 - **Frame:**
   - The rear has corner posts.
   - Nothing hangs under the rear floor.
-  - The handle will be removed in the final build, so it's ignored for steering.
+  - The handle has been removed, so it's ignored for steering.
+  - **Old handle mount (a possible mounting point):** a forked bracket (two black plastic lugs with a cross hole) on top of the front corner block, just above the caster stem.
+    - The removed handle used to pivot in it.
+    - The hole runs across the cart.
+    - One lug has a hex-shaped recess, likely for a nut.
+    - It's fixed to the frame (it does not turn with the caster), so it could carry a bracket for steering parts.
+    - It is **not in the cart model yet** and nothing uses it. The model's old handle numbers (`hub_*`, `handle_*` in `DIMS`) came from the scans and may not match it.
 
 ## From scans and photos (estimates, not measured)
 
@@ -114,7 +124,7 @@ deck above the pinion, between the rack and the tube. M5 threaded-rod tie rods r
 6. **Steering arm mount didn't work on the real casters:**
    - The original arm block slid into the fork's open end and was bolted through holes drilled in the fork sides.
    - The wheel lock fills that space.
-   - **Replacement (in progress, chosen by the owner):** a printed plate on the outside of each fork's outboard side. It is held by two bolts already on the caster, swapped for longer ones: the wheel axle bolt and the lock's pivot bolt. No drilling, and the lock keeps working.
+   - **Replacement (designed, not yet test-fitted; chosen by the owner):** a printed plate on the outside of each fork's outboard side. It is held by two bolts already on the caster, swapped for longer ones: the wheel axle bolt and the lock's pivot bolt. No drilling, and the lock keeps working.
    - This passes the fit check in the model, but the bolt positions are estimates. Test T4 is a flat template to hold against the real fork and check them before printing the arms. Measured positions go in `FORK_PLATE` in `build_steering.py`.
 
 ## Still unknown (measure if you can)
@@ -128,3 +138,8 @@ deck above the pinion, between the rack and the tube. M5 threaded-rod tie rods r
 - **Lock pedal:** whether its side arms sit outside the fork sides, and if so how thick they are. The side plate stands 2 mm off the fork side.
 - **Horn:** hub size, thickness, centre-to-tip length (only the arm width is measured).
 - **Rear base cross tube:** its section.
+- **Old handle mount** (if it gets used):
+  - whether there is one at both front corners
+  - the hole diameter and the gap between the lugs
+  - the lug thickness
+  - the hole's height off the floor and its position relative to the caster stem

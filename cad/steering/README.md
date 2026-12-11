@@ -24,17 +24,17 @@ any change with `make_print_pack.py`.
 
 ## Before printing: measure your servo and horn
 
-The servo in your photos is a DSServo DS5160 (60 kg·cm). Sellers list the body as about
-65 × 30 × 48 mm with an 18-tooth output, but nobody publishes a mounting drawing, so the mount
-holds the servo by its body (face-down on a deck, with a strap) rather than by its screw tabs.
-Check these in `SERVO` and `HORN` at the top of the script, then re-run:
+Your servo is a DSServo DS51150-12V (150 kg·cm) with an 18-tooth aluminium clamp horn. Its body fits the
+mount's default size (about 65 × 30 × 48 mm). The deck has a shallow recess under the servo's face for the
+round nub there. The pinion's horn slot is sized for the horn's 13.9 mm arm and runs out through the side
+of the hub, so the arm's length doesn't matter.
 
 | Setting | Default | What to measure |
 |---|---|---|
 | `SERVO.body_w` / `body_l` / `body_h` | 30 / 65 / 48 | Body width, length (without tabs), height |
 | `SERVO.shaft_from_end` | 16 | Output shaft centre to the nearer end of the body |
 | `HORN.hub_d` | 16.5 | Round boss around the spline, plus a little clearance |
-| `HORN.arm_w` | 12.6 | Width of the arm horn, plus clearance |
+| `HORN.arm_w` | 14.5 | Width of the arm horn, plus clearance (measured 13.9) |
 | `HORN.arm_len` | 30 | Spline centre to the tip of the arm horn |
 | `HORN.t` | 5 | Arm horn thickness |
 
@@ -64,9 +64,9 @@ Rough guide:
 ## Fitting (all candidates)
 
 1. **Casters trail.** The steering assumes each front wheel sits behind its swivel pin when the cart rolls forward. The front lock pedals must stay unlocked, or come off.
-2. **Drill the forks.** Each steering arm has a block that fills the fork channel under the top plate, bolted through both fork cheeks with two M4 bolts. Slide `fork_drill_jig` onto the fork from its open end, push it up against the top plate, and drill 4.4 mm through both guide holes. Do this on both front forks.
-   - For A, B and C, the holes go on the side of the stem away from the axle.
-   - For D, they go on the axle side. The jig can't slide on from that side, so mark the holes from the jig instead: 19 mm from the stem centre, 8 and 14.5 mm below the top of the fork plate.
+2. **Fit the arms to the forks.**
+   - **A:** each arm is a plate on the outside of the fork's outer side. It is held by two bolts already on the caster, swapped for longer ones: the wheel axle bolt and the lock's pivot bolt. No drilling, and the lock still works. Check the bolt positions with the T4 template first; they're estimates (`FORK_PLATE` in `build_steering.py`).
+   - **B, C and D:** these still use the original arm block, which slides into the fork's open end under the top plate. That space holds the wheel lock on these casters, so these arms won't fit as drawn.
 3. **Centre everything.** Centre the servo (1500 µs), point both wheels straight ahead, and set the rack or bar to its centre. Then fit the pinion with the horn arm pointing into the deck's cut-out:
    - In A, that's back toward the cart, since the servo body points forward.
    - In B, C and D, it's forward.
@@ -75,7 +75,7 @@ Rough guide:
 ## Printing
 
 - PETG or PLA+, 0.2 mm layers.
-- Pinion, rack and steering arms: at least 5 walls and 60%+ infill. These carry the full servo force, about 230 N at stall.
+- Pinion, rack and steering arms: at least 5 walls and 60%+ infill. These carry the full servo force: about 570 N at stall with the DS51150 at 12 V, which is near the limit for printed teeth. Set soft end points so the servo never stalls.
 - Other parts: 4 walls and 30–40% infill.
 - The STLs are in their installed orientation, moved to sit on the bed:
   - Rack, pinion, arms and tie-rod ends print flat as exported.
@@ -87,7 +87,7 @@ Rough guide:
 
 See `fit_report.json` → `hardware` for the exact list per candidate. In short:
 
-- **Arms:** 4× M4×80 bolts with nylock nuts, through the fork cheeks.
+- **Arms (A):** a longer axle bolt and lock pivot bolt per front caster, about 11 mm longer than the originals, with nylock nuts.
 - **Pivots:** M5 bolts with nylock nuts and washers.
 - **Tie rods (A, C, D):** M5 threaded rod, cut to the length in the report. Plus 2 nuts per end: one captive in the printed end, one as a jam nut.
 - **Rail clamps:** M4×35 bolts and nuts. The front base tube is rectangular, 16.6 × 31.3 mm standing tall, so A, B and C clamp it in square pockets that leave a 1 mm gap between saddle and cap for the bolts to squeeze.
@@ -96,6 +96,7 @@ See `fit_report.json` → `hardware` for the exact list per candidate. In short:
 
 ## Known limits
 
-- **Forks:** modelled from the scans and photos. Check the jig fits snugly before drilling.
+- **Forks:** modelled from the scans and photos. The axle and lock pivot positions that A's arm plates use are estimates: check them with T4 before printing the arms.
 - **Corner blocks:** the arms pass about 1.6 mm under them at full lock. If your blocks sit lower, take a little off the top of the arm beam.
-- **Servo torque:** the DS5160 has margin for a lightly loaded cart, but a heavy load on soft ground will make it work hard. Gentle steering rates help.
+- **Servo torque:** the DS51150 is much stronger than the printed gear train needs. The risk is the reverse of before: at stall it can strip printed teeth. Limit its travel in software and, if your controller allows, its current.
+- **Rack channel:** the rack slides through closed tunnels at each end of the housing. The middle is open for the pinion, so the housing prints without supports.

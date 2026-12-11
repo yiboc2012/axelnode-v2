@@ -4,10 +4,10 @@
    "file": "parts/rack.stl",
    "size_mm": [
     198.0,
-    17.5,
+    14.5,
     14.0
    ],
-   "volume_cm3": 28.7,
+   "volume_cm3": 28.6,
    "watertight": true,
    "fits_220_bed": true,
    "orientation": "as installed, flat; teeth form in every layer. Fits diagonally-free on a 220 bed"
@@ -19,7 +19,7 @@
     55.7,
     22.5
    ],
-   "volume_cm3": 40.1,
+   "volume_cm3": 39.9,
    "watertight": true,
    "fits_220_bed": true,
    "orientation": "as installed: teeth down, horn pocket facing up"
@@ -27,11 +27,11 @@
   "rack_housing": {
    "file": "parts/rack_housing.stl",
    "size_mm": [
-    100.6,
+    102.8,
     112.0,
     49.0
    ],
-   "volume_cm3": 124.3,
+   "volume_cm3": 121.6,
    "watertight": true,
    "fits_220_bed": true,
    "orientation": "as installed: channel floor on the bed, rail cradle opening up. Support only the nut slots if your slicer asks"
@@ -63,11 +63,11 @@
   "servo_mount": {
    "file": "parts/servo_mount.stl",
    "size_mm": [
-    77.4,
+    79.6,
     112.0,
     52.0
    ],
-   "volume_cm3": 40.8,
+   "volume_cm3": 39.5,
    "watertight": true,
    "fits_220_bed": true,
    "orientation": "as installed: deck on the bed, fences and strap posts up; no supports"
@@ -87,26 +87,26 @@
   "steering_arm_L": {
    "file": "parts/steering_arm_L.stl",
    "size_mm": [
-    68.0,
-    79.8,
-    19.0
+    132.0,
+    124.1,
+    18.5
    ],
-   "volume_cm3": 28.9,
+   "volume_cm3": 43.5,
    "watertight": true,
    "fits_220_bed": true,
-   "orientation": "as installed: block on the bed; supports from the build plate under the arm beam and tip (5.5 mm gap)"
+   "orientation": "on its side: the face away from the fork on the bed; no supports"
   },
   "steering_arm_R": {
    "file": "parts/steering_arm_R.stl",
    "size_mm": [
-    68.0,
-    79.8,
-    19.0
+    132.0,
+    124.1,
+    18.5
    ],
-   "volume_cm3": 28.9,
+   "volume_cm3": 43.5,
    "watertight": true,
    "fits_220_bed": true,
-   "orientation": "as installed: block on the bed; supports from the build plate under the arm beam and tip (5.5 mm gap)"
+   "orientation": "on its side: the face away from the fork on the bed; no supports"
   },
   "tie_rod_end_L_arm": {
    "file": "parts/tie_rod_end_L_arm.stl",
@@ -155,29 +155,17 @@
    "watertight": true,
    "fits_220_bed": true,
    "orientation": "flat, nut slot facing up"
-  },
-  "fork_drill_jig": {
-   "file": "parts/fork_drill_jig.stl",
-   "size_mm": [
-    34.0,
-    81.0,
-    18.4
-   ],
-   "volume_cm3": 28.0,
-   "watertight": true,
-   "fits_220_bed": true,
-   "orientation": "upside down: all four pieces share a flat top; no supports"
   }
  },
  "tests": {
   "T1_channel_slice": {
    "file": "tests/T1_channel_slice.stl",
    "size_mm": [
-    22.0,
-    30.0,
-    25.0
+    24.5,
+    24.0,
+    29.5
    ],
-   "volume_cm3": 7.5,
+   "volume_cm3": 7.9,
    "watertight": true,
    "fits_220_bed": true,
    "orientation": "as installed; slide T1_rack_slice through it"
@@ -193,6 +181,18 @@
    "watertight": true,
    "fits_220_bed": true,
    "orientation": "flat, as installed"
+  },
+  "T1_rack_end": {
+   "file": "tests/T1_rack_end.stl",
+   "size_mm": [
+    14.5,
+    30.0,
+    14.0
+   ],
+   "volume_cm3": 2.6,
+   "watertight": true,
+   "fits_220_bed": true,
+   "orientation": "flat, as installed; push it through the channel slice too"
   },
   "T2_gear_mesh_jig": {
    "file": "tests/T2_gear_mesh_jig.stl",
@@ -213,22 +213,22 @@
     44.0,
     6.0
    ],
-   "volume_cm3": 7.6,
+   "volume_cm3": 7.4,
    "watertight": true,
    "fits_220_bed": true,
    "orientation": "pocket facing up"
   },
-  "T4_fork_block_gauge": {
-   "file": "tests/T4_fork_block_gauge.stl",
+  "T4_fork_plate_template": {
+   "file": "tests/T4_fork_plate_template.stl",
    "size_mm": [
-    62.6,
-    8.0,
-    15.7
+    113.1,
+    132.0,
+    3.0
    ],
-   "volume_cm3": 6.0,
+   "volume_cm3": 14.8,
    "watertight": true,
    "fits_220_bed": true,
-   "orientation": "flat on its 8 mm face"
+   "orientation": "flat, 3 mm"
   },
   "T5_tube_saddle_slice": {
    "file": "tests/T5_tube_saddle_slice.stl",
@@ -257,11 +257,11 @@
   "T6_servo_footprint": {
    "file": "tests/T6_servo_footprint.stl",
    "size_mm": [
-    77.4,
+    79.6,
     112.0,
     9.0
    ],
-   "volume_cm3": 31.4,
+   "volume_cm3": 30.2,
    "watertight": true,
    "fits_220_bed": true,
    "orientation": "deck on the bed"

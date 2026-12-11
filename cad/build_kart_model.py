@@ -26,7 +26,8 @@ import FreeCAD as App
 import Part
 from FreeCAD import Placement, Rotation, Vector as V
 
-PROJECT = "/Users/andrewpark/Student Projects/kevin_cart"
+# The project folder is the one holding cad/. Scripts that exec this file pass __file__.
+PROJECT = os.environ.get("KART_PROJECT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE_DOC = os.path.join(PROJECT, "kart_model.FCStd")
 OUT_DIR = os.environ.get("KART_OUT_DIR", PROJECT)
 DUMP_DIR = os.environ.get("KART_DUMP_DIR")
@@ -768,7 +769,7 @@ def main():
     if DUMP_DIR:
         dump(leaves)
 
-    if not os.environ.get("KART_NO_SCANS"):
+    if not os.environ.get("KART_NO_SCANS") and os.path.exists(SOURCE_DOC):
         group = doc.addObject("App::DocumentObjectGroup", "ScanReference")
         for obj in add_scan_reference(doc):
             group.addObject(obj)

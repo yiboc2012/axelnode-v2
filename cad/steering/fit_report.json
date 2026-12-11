@@ -17,7 +17,7 @@
    "pinion": {
     "solid": true,
     "non_manifold": false,
-    "facets": 4130,
+    "facets": 4118,
     "size": [
      56.0,
      55.7,
@@ -27,9 +27,9 @@
    "rack": {
     "solid": true,
     "non_manifold": false,
-    "facets": 2116,
+    "facets": 1980,
     "size": [
-     17.5,
+     14.5,
      198.0,
      14.0
     ]
@@ -37,9 +37,9 @@
    "rack_housing": {
     "solid": true,
     "non_manifold": false,
-    "facets": 5460,
+    "facets": 5540,
     "size": [
-     100.6,
+     102.8,
      112.0,
      49.0
     ]
@@ -67,9 +67,9 @@
    "servo_mount": {
     "solid": true,
     "non_manifold": false,
-    "facets": 3708,
+    "facets": 3726,
     "size": [
-     77.4,
+     79.6,
      112.0,
      52.0
     ]
@@ -87,21 +87,21 @@
    "steering_arm_L": {
     "solid": true,
     "non_manifold": false,
-    "facets": 1616,
+    "facets": 2294,
     "size": [
-     68.0,
-     79.8,
-     19.0
+     124.1,
+     18.5,
+     132.0
     ]
    },
    "steering_arm_R": {
     "solid": true,
     "non_manifold": false,
-    "facets": 1616,
+    "facets": 2294,
     "size": [
-     68.0,
-     79.8,
-     19.0
+     124.1,
+     18.5,
+     132.0
     ]
    },
    "tie_rod_end_L_arm": {
@@ -144,14 +144,14 @@
      8.0
     ]
    },
-   "fork_drill_jig": {
+   "fork_plate_template": {
     "solid": true,
     "non_manifold": false,
-    "facets": 1404,
+    "facets": 760,
     "size": [
-     34.0,
-     81.0,
-     18.4
+     113.1,
+     3.0,
+     132.0
     ]
    }
   },
@@ -193,22 +193,52 @@
      2.0
     ],
     [
+     0.0,
+     "tie_rod_L",
+     "rack",
+     2.0
+    ],
+    [
+     0.0,
+     "tie_rod_R",
+     "rack",
+     2.0
+    ],
+    [
      17.3,
      "steering_arm_L",
      "tie_rod_L",
      2.0
     ],
     [
-     34.6,
-     "steering_arm_L",
+     17.3,
      "tie_rod_L",
+     "rack",
+     2.0
+    ],
+    [
+     17.3,
+     "tie_rod_R",
+     "rack",
      2.0
     ],
     [
      34.6,
-     "steering_arm_L",
-     "cart_CornerBlocks",
-     1.59
+     "tie_rod_L",
+     "rack",
+     2.0
+    ],
+    [
+     34.6,
+     "steering_arm_R",
+     "tie_rod_R",
+     2.0
+    ],
+    [
+     34.6,
+     "tie_rod_R",
+     "rack",
+     2.0
     ],
     [
      -17.3,
@@ -217,25 +247,39 @@
      2.0
     ],
     [
-     -34.6,
-     "steering_arm_L",
+     -17.3,
      "tie_rod_L",
+     "rack",
+     2.0
+    ],
+    [
+     -17.3,
+     "tie_rod_R",
+     "rack",
      2.0
     ],
     [
      -34.6,
-     "steering_arm_R",
-     "cart_CornerBlocks",
-     1.59
+     "tie_rod_L",
+     "rack",
+     2.0
+    ],
+    [
+     -34.6,
+     "tie_rod_R",
+     "rack",
+     2.0
     ]
    ],
-   "mesh_overlap": 0.0
+   "mesh_overlap": 0.0,
+   "arm_fork_overlap": 0.0
   },
   "hardware": [
    "2x M5 threaded rod, 171 mm (tie rods; adjust length to toe)",
    "4x M5 nuts (captive, in tie rod ends) + 4x M5 jam nuts",
    "2x M5 x 30 (arm tips) + 2x M5 x 25 (rack ends) pivot bolts, nylock nuts, washers",
-   "4x M4 x 80 bolts + nylock nuts + washers, arm blocks through fork cheeks",
+   "2x axle bolts ~11 mm longer than the casters' own (8 mm in the model; match yours) + nylock nuts",
+   "2x lock pivot bolts ~11 mm longer than the casters' own (6 mm in the model) + nylock nuts",
    "1x M3 (or M4) screw ~30 mm, pinion through horn into the spline",
    "2x M4 x 35 bolts + nuts per rail clamp (4 total)",
    "8x M4 x 16 screws, deck to housing (tap 3.4 holes or heat-set inserts)"
@@ -252,7 +296,7 @@
    "pinion": {
     "solid": true,
     "non_manifold": false,
-    "facets": 4130,
+    "facets": 4118,
     "size": [
      56.0,
      55.7,
@@ -262,7 +306,7 @@
    "rack_housing": {
     "solid": true,
     "non_manifold": false,
-    "facets": 4292,
+    "facets": 4360,
     "size": [
      84.0,
      108.0,
@@ -292,7 +336,7 @@
    "servo_mount": {
     "solid": true,
     "non_manifold": false,
-    "facets": 2352,
+    "facets": 2372,
     "size": [
      75.5,
      113.0,
@@ -426,7 +470,8 @@
      0.5
     ]
    ],
-   "mesh_overlap": 0.0
+   "mesh_overlap": 0.0,
+   "arm_fork_overlap": null
   },
   "hardware": [
    "2x M5 x 35 pins (arm tip down through the bar slot) + nylock nuts + washers",
@@ -448,7 +493,7 @@
    "pinion": {
     "solid": true,
     "non_manifold": false,
-    "facets": 4130,
+    "facets": 4118,
     "size": [
      56.0,
      55.7,
@@ -508,7 +553,7 @@
    "servo_mount": {
     "solid": true,
     "non_manifold": false,
-    "facets": 2016,
+    "facets": 2036,
     "size": [
      131.0,
      232.0,
@@ -700,7 +745,8 @@
      1.59
     ]
    ],
-   "mesh_overlap": 0.0
+   "mesh_overlap": 0.0,
+   "arm_fork_overlap": null
   },
   "hardware": [
    "2x M5 threaded rod, 207 mm (tie rods; adjust length to toe)",
@@ -726,7 +772,7 @@
    "pinion": {
     "solid": true,
     "non_manifold": false,
-    "facets": 4130,
+    "facets": 4118,
     "size": [
      56.0,
      55.7,
@@ -736,9 +782,9 @@
    "rack": {
     "solid": true,
     "non_manifold": false,
-    "facets": 2116,
+    "facets": 1980,
     "size": [
-     16.2,
+     14.5,
      198.0,
      14.0
     ]
@@ -746,7 +792,7 @@
    "rack_housing": {
     "solid": true,
     "non_manifold": false,
-    "facets": 1960,
+    "facets": 2016,
     "size": [
      45.4,
      108.0,
@@ -756,7 +802,7 @@
    "servo_mount": {
     "solid": true,
     "non_manifold": false,
-    "facets": 2388,
+    "facets": 2408,
     "size": [
      75.5,
      113.0,
@@ -966,7 +1012,8 @@
      2.0
     ]
    ],
-   "mesh_overlap": 0.0
+   "mesh_overlap": 0.0,
+   "arm_fork_overlap": null
   },
   "hardware": [
    "2x M5 threaded rod, 124 mm (tie rods; adjust length to toe)",

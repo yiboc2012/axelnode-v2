@@ -31,13 +31,13 @@ import MeshPart
 import Part
 from FreeCAD import Placement, Rotation, Vector as V
 
-PROJECT = "/Users/andrewpark/Student Projects/kevin_cart"
+PROJECT = os.environ.get("KART_PROJECT") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.join(PROJECT, "cad", "steering")
 DUMP_DIR = os.environ.get("STEER_DUMP_DIR")
 ONLY = os.environ.get("STEER_ONLY")
 
 os.environ["KART_IMPORT_ONLY"] = "1"
-K = {"__name__": "kart_model"}
+K = {"__name__": "kart_model", "__file__": os.path.join(PROJECT, "cad", "build_kart_model.py")}
 with open(os.path.join(PROJECT, "cad", "build_kart_model.py")) as fh:
     exec(compile(fh.read(), "build_kart_model.py", "exec"), K)
 D = K["D"]
@@ -52,13 +52,16 @@ SERVO = {
 }
 HORN = {
     "hub_d": 16.5,   # round boss around the spline, plus clearance
-    "arm_w": 12.6,   # arm width, plus clearance
+    "arm_w": 14.5,   # arm width, plus clearance (aluminium 18T horn: 13.9 mm at its widest)
     "arm_len": 30.0, # spline centre to the arm tip
     "t": 5.0,        # thickness of the arm horn
 }
 GEAR = {"module": 2.0, "teeth": 26, "face": 14.0, "pressure_deg": 20.0, "backlash": 0.25}
 CLR = 0.3              # sliding clearance for printed fits
 RACK_CLR = 0.5         # rack in its channel (T1 test: 0.3 was too tight)
+BRIDGE_SAG = 0.3       # extra room under the channel's bridged roof, which droops a little
+FOOT_RELIEF = 0.6      # notch in the channel's floor corners for the rack's flared first layers
+NUB_RELIEF = (3.5, 2.0)  # servo deck: recess inset from the body edges, and its depth
 CLAMP_GAP = 1.0        # gap left between rail saddle and cap, so the bolts squeeze the tube
 PIN_HOLE = 5.3         # M5 pivot bolts
 STEER_MAX_DEG = 30.0   # inner-wheel lock used to size travel
@@ -88,6 +91,21 @@ ARM_HOLES_LOCAL = [(19.0, -8.0), (19.0, -14.5)]   # (distance from stem, depth b
 ARM_BOLT_HOLE = 4.4
 ARM_BLOCK = {"x0": 12.0, "x1": 30.0, "z0": -19.0, "z1": -3.3}
 CHEEK_GAP = D["fork_outer_y"] - 2 * D["fork_t"]   # 63 between the cheeks
+
+# Candidate A's arms bolt to a plate on the outside of each fork, held by two bolts already
+# on the caster: the wheel axle bolt and the wheel lock's pivot bolt (both swapped for longer
+# ones). No drilling, and the lock still works. Positions are from the cart model, which
+# took them from photos: check them with the T4 template and correct them here.
+FORK_PLATE = {
+    "axle_d": 8.0,            # axle bolt diameter (model; measure)
+    "pivot_d": 6.0,           # lock pivot bolt diameter (model; measure)
+    "pivot_fwd": 85.0 - D["front_trail"],   # pivot ahead of the stem centre, 46.9 (estimate)
+    "pivot_drop": 40.6,       # pivot below the top of the fork plate (estimate)
+    "standoff": 2.0,          # plate's bosses hold it this far off the cheek (clears the pressed rib)
+    "t": 8.5,                 # plate thickness
+    "boss_r": 10.0,           # boss radius around each bolt
+}
+TIP_CLEAR_X = 20.0   # plate kept out of the link plane this far behind the arm tip
 
 
 # --- geometry helpers ----------------------------------------------------------------
@@ -174,7 +192,8 @@ def make_pinion(axis_x, axis_y, z0, servo_up=True, horn_deg=0.0):
     top = z0 + face + hub_h
     # Pocket for the horn: round boss plus the arm, toward +X (away from the servo body).
     pocket = [vcyl(axis_x, axis_y, HORN["hub_d"] / 2, top - 4.0, top + 1)]
-    pocket.append(box(axis_x, axis_x + 21.0, axis_y - HORN["arm_w"] / 2, axis_y + HORN["arm_w"] / 2, top - 4.0, top + 1))
+    # The arm slot runs out through the side of the hub, so an arm of any length fits.
+    pocket.append(box(axis_x, axis_x + 30.0, axis_y - HORN["arm_w"] / 2, axis_y + HORN["arm_w"] / 2, top - 4.0, top + 1))
     pocket = compound(pocket)
     pocket.rotate(V(axis_x, axis_y, 0), V(0, 0, 1), horn_deg)
     p = p.cut(pocket)
@@ -340,6 +359,69 @@ def make_arm(linkage, side, slot_pin=False):
     return arm.removeSplitter(), tip
 
 
+def fork_plate_outline(tip_x):
+    """Side-plate outline in the X-Z plane (cart coordinates, straight-ahead pose)."""
+    fp = FORK_PLATE
+    ax, az = STEM_X - TRAIL, PLATE_Z - D["fork_drop"]
+    px, pz = STEM_X + fp["pivot_fwd"], PLATE_Z - fp["pivot_drop"]
+    r = fp["boss_r"]
+    pts = circle_pts(ax, az, r) + circle_pts(px, pz, r)
+    pts += [(px - r, ARM_Z[0]), (px - r, PLATE_Z - 0.5), (tip_x, ARM_Z[0]), (tip_x, PLATE_Z - 0.5)]
+    return hull2d(pts), (ax, az), (px, pz)
+
+
+def xz_prism(points, y0, y1):
+    pts = [V(x, y0, z) for x, z in points]
+    return Part.Face(Part.makePolygon(pts + [pts[0]])).extrude(V(0, y1 - y0, 0))
+
+
+def make_fork_plate_arm(linkage, side):
+    """Steering arm for candidate A: a plate on the outer face of the fork's outboard cheek,
+    bolted through the axle bolt and the lock's pivot bolt, with the arm's pivot boss at its
+    top front corner. Returns (arm, tip) in cart coordinates at the straight-ahead pose."""
+    fp = FORK_PLATE
+    sy = side * STEM_Y
+    cheek = D["fork_outer_y"] / 2.0
+    tip = linkage.tip(side)
+    outline, (ax, az), (px, pz) = fork_plate_outline(tip[0])
+    y_in, y_out = sy + side * (cheek + fp["standoff"]), sy + side * (cheek + fp["standoff"] + fp["t"])
+    plate = xz_prism(outline, min(y_in, y_out), max(y_in, y_out))
+    # Bosses that bear on the cheek around each bolt, leaving the pressed rib clear.
+    y_c = sy + side * cheek
+    bosses = [Part.makeCylinder(fp["boss_r"], abs(y_out - y_c), V(x, min(y_c, y_out), z), V(0, 1, 0))
+              for x, z in ((ax, az), (px, pz))]
+    # Arm pivot boss: a disc around the tip pin, trimmed flush with the plate's outer face.
+    disc = vcyl(tip[0], tip[1], 11.0, ARM_Z[0], PLATE_Z - 0.5)
+    lo, hi = sorted((y_out, tip[1] - side * 30.0))
+    disc = disc.common(box(tip[0] - 20, tip[0] + 20, lo, hi, 0, 400))
+    # Fill between the plate and the disc so the boss is fully backed.
+    web = box(px - fp["boss_r"], tip[0], min(y_in, tip[1]), max(y_in, tip[1]), ARM_Z[0], PLATE_Z - 0.5)
+    arm = fuse_all([plate, disc, web] + bosses)
+    # The tie rod end and rod pass under the arm's tip: keep the plate out of the link plane
+    # there (between the pivot boss and the arm).
+    nz0 = pz + fp["boss_r"] + 2.0
+    arm = arm.cut(box(tip[0] - TIP_CLEAR_X, tip[0] + 30, sy - 120, sy + 120, nz0, ARM_Z[0]))
+    for (x, z), d in (((ax, az), fp["axle_d"]), ((px, pz), fp["pivot_d"])):
+        arm = arm.cut(Part.makeCylinder(d / 2 + 0.25, 200, V(x, sy - 100, z), V(0, 1, 0)))
+    arm = arm.cut(vcyl(tip[0], tip[1], PIN_HOLE / 2, ARM_Z[0] - 1, PLATE_Z + 1))
+    arm = arm.cut(vcyl(tip[0], tip[1], 4.6, PLATE_Z - 4.5, PLATE_Z + 1))     # M5 head counterbore
+    return arm.removeSplitter(), tip
+
+
+def make_fork_plate_template(linkage, side=1):
+    """T4: a 3 mm slice of the plate's outline with the two bolt holes, to hold against the
+    real fork and check where the axle and lock pivot bolts are."""
+    fp = FORK_PLATE
+    tip = linkage.tip(side)
+    outline, (ax, az), (px, pz) = fork_plate_outline(tip[0])
+    t = xz_prism(outline, 0.0, 3.0)
+    for (x, z), d in (((ax, az), fp["axle_d"]), ((px, pz), fp["pivot_d"])):
+        t = t.cut(Part.makeCylinder(d / 2 + 0.25, 10, V(x, -1, z), V(0, 1, 0)))
+    # A notch marking the line of the fork's top plate.
+    t = t.cut(box(STEM_X - 3, STEM_X + 3, -1, 4, PLATE_Z - 3.5, PLATE_Z + 1))
+    return t
+
+
 def make_tie_rod_end(at, toward):
     """Eye with an M5 pivot hole and a socket for M5 threaded rod (captive nut)."""
     ex, ey = at
@@ -470,6 +552,10 @@ def make_servo_mount(axis_x, axis_y, deck_z0, sweep_deg, pads, servo_up=True, mi
         post = post.cut(vcyl(px, yc, 1.7, top + bh - 14, top + bh + 1))   # M4 heat-set or tap
         posts.append(post)
     mount = fuse_all([deck] + fences + posts)
+    # Recess under the servo's face, leaving a rim to sit on, so bumps on the face (the
+    # DS51150 has a round nub about 1 mm tall) don't hold the servo off the deck.
+    ri, rd = NUB_RELIEF
+    mount = mount.cut(box(axis_x - bw / 2 + ri, axis_x + bw / 2 - ri, by0 + ri, by1 - ri, top - rd, top + 1))
     for px0, px1, py0, py1 in pads:
         for hx in ((px0 + px1) / 2,):
             for hy in (py0 + 4.5, py1 - 4.5):
@@ -487,22 +573,42 @@ def make_servo_mount(axis_x, axis_y, deck_z0, sweep_deg, pads, servo_up=True, mi
 
 
 def channel_housing(pitch_x, half_y, z0, z1, servo_up=True, teeth_dir=1):
-    """Printed channel the rack slides in: base, back wall, top, and front lips at the
-    ends (the pinion holds the middle). Returns the channel and its servo-side face Z."""
+    """Printed channel the rack slides in: floor, back wall, and a closed tunnel at each end
+    (roof bridged from the back wall to a front lip). The middle stays open for the pinion.
+    The roofs are bridges, not overhangs, so the housing prints without supports.
+    Returns the channel, its outer back face X and its servo-side face Z."""
     m = GEAR["module"]
     back = pitch_x - 1.25 * m - 10.0 - RACK_CLR
     front = pitch_x + m + RACK_CLR
     w = 3.5
-    base = box(back - w, front + 2.0, -half_y, half_y, z0 - RACK_CLR - 5.0, z0 - RACK_CLR)
-    top = box(back - w, pitch_x + 1.0, -half_y, half_y, z1 + RACK_CLR, z1 + RACK_CLR + 5.0)
-    wall = box(back - w, back, -half_y, half_y, z0 - RACK_CLR - 5.0, z1 + RACK_CLR + 5.0)
-    lips = [box(front, front + 3.0, s * 34.0 if s > 0 else -half_y, half_y if s > 0 else -34.0, z0 - RACK_CLR - 5.0, z1 + RACK_CLR + 5.0) for s in (1, -1)]
-    chan = fuse_all([base, top, wall] + lips)
+    floor = z0 - RACK_CLR
+    roof = z1 + RACK_CLR + BRIDGE_SAG
+    face = z1 + RACK_CLR + 5.0
+    base = box(back - w, front + 2.0, -half_y, half_y, floor - 5.0, floor)
+    wall = box(back - w, back, -half_y, half_y, floor - 5.0, face)
+    ends = [(34.0, half_y), (-half_y, -34.0)]
+    lips = [box(front, front + 3.0, y0, y1, floor - 5.0, face) for y0, y1 in ends]
+    roofs = [box(back - w, front + 3.0, y0, y1, roof, face) for y0, y1 in ends]
+    chan = fuse_all([base, wall] + lips + roofs)
+    # Relief notches where the floor meets the wall and lips: the rack's first layers
+    # spread a little (elephant's foot) and would otherwise catch there.
+    r = FOOT_RELIEF
+    chan = chan.cut(box(back - r, back + 0.01, -half_y - 1, half_y + 1, floor - 0.01, floor + r))
+    for y0, y1 in ends:
+        chan = chan.cut(box(front - 0.01, front + r, y0 - 1, y1 + 1, floor - 0.01, floor + r))
     outer = back - w
     if teeth_dir < 0:
         chan = chan.mirror(V(pitch_x, 0, 0), V(1, 0, 0))
         outer = 2 * pitch_x - outer
-    return chan, outer, (z1 + RACK_CLR + 5.0) if servo_up else (z0 - RACK_CLR - 5.0)
+    return chan, outer, face if servo_up else (z0 - RACK_CLR - 5.0)
+
+
+def rack_envelope(pitch_x, teeth_dir=1):
+    """X range of the rack's cross-section (body plus teeth). Anything on the rack outside
+    it would not slide through the channel's end tunnels."""
+    m = GEAR["module"]
+    a, b = pitch_x - 1.25 * m - 10.0, pitch_x + m
+    return (a, b) if teeth_dir > 0 else (2 * pitch_x - b, 2 * pitch_x - a)
 
 
 # --- candidates ----------------------------------------------------------------------
@@ -621,22 +727,27 @@ def candidate_A_tucked():
     rack channel, with its horn swinging toward the front tube under the deck."""
     lk = Linkage(+1, 30.0, 90.0, arm_len=75.0, pivot_dx=15.0)
     m = GEAR["module"]
-    pitch_x = lk.pivot_x - 7.5          # the rack body, behind the teeth, carries the pivots
+    # The rack body, behind the teeth, carries the pivots. The pivot sits in the middle of the
+    # rack's cross-section so its boss stays inside it and the rack slides through the tunnels.
+    env_half = (1.25 * GEAR["module"] + 10.0 + GEAR["module"]) / 2      # 7.25
+    pitch_x = lk.pivot_x - (env_half - GEAR["module"])                   # pivot_x - 5.25
     parts, refs = {}, {}
     arms = {}
     for side, key in ((1, "L"), (-1, "R")):
-        arms[key] = make_arm(lk, side)
+        arms[key] = make_fork_plate_arm(lk, side)
     parts["steering_arm_L"], parts["steering_arm_R"] = arms["L"][0], arms["R"][0]
     y_end = lk.pivot_y + 9.0
     rack = make_rack(pitch_x, -y_end, y_end, RACK_Z[0], RACK_Z[1], 60.0, teeth_dir=-1)
+    ex0, ex1 = rack_envelope(pitch_x, -1)
     for s in (1, -1):
         yy = s * lk.pivot_y
         cut_y0, cut_y1 = sorted((s * (lk.pivot_y - 18.0), s * (y_end + 1)))
         rack = rack.cut(box(pitch_x - 5, pitch_x + 20, cut_y0, cut_y1, RACK_Z[0] - 1, ARM_Z[0]))
         rack = rack.cut(box(pitch_x - 5, pitch_x + 20, cut_y0, cut_y1, ARM_Z[1], RACK_Z[1] + 1))
-        rack = rack.fuse(vcyl(lk.pivot_x, yy, 8.0, ARM_Z[0], ARM_Z[1])).removeSplitter()
+        rack = rack.fuse(vcyl(lk.pivot_x, yy, env_half, ARM_Z[0], ARM_Z[1])).removeSplitter()
         rack = rack.cut(vcyl(lk.pivot_x, yy, PIN_HOLE / 2, ARM_Z[0] - 1, ARM_Z[1] + 1))
         rack = rack.cut(vcyl(lk.pivot_x, yy, 4.6, ARM_Z[1] - 3.2, ARM_Z[1] + 1))
+    rack = rack.common(box(ex0, ex1, -500, 500, 0, 1000))
     parts["rack"] = rack
     chan, outer_x, face_z = channel_housing(pitch_x, 50.0, RACK_Z[0], RACK_Z[1], teeth_dir=-1)
     rp = m * GEAR["teeth"] / 2
@@ -684,12 +795,14 @@ def candidate_A_tucked():
     hardware = ["2x M5 threaded rod, %.0f mm (tie rods; adjust length to toe)" % (lk.tie_len - 20.0),
                 "4x M5 nuts (captive, in tie rod ends) + 4x M5 jam nuts",
                 "2x M5 x 30 (arm tips) + 2x M5 x 25 (rack ends) pivot bolts, nylock nuts, washers",
-                "4x M4 x 80 bolts + nylock nuts + washers, arm blocks through fork cheeks",
+                "2x axle bolts ~11 mm longer than the casters' own (8 mm in the model; match yours) + nylock nuts",
+                "2x lock pivot bolts ~11 mm longer than the casters' own (6 mm in the model) + nylock nuts",
                 "1x M3 (or M4) screw ~30 mm, pinion through horn into the spline",
                 "2x M4 x 35 bolts + nuts per rail clamp (4 total)",
                 "8x M4 x 16 screws, deck to housing (tap 3.4 holes or heat-set inserts)"]
     return dict(name="A", linkage=lk, parts=parts, refs=refs, hardware=hardware, pitch_x=pitch_x,
-                axis_x=axis_x, rp=rp, sweep=sweep, s_need=s_need, tie=tie, servo_up=True, pinion_sign=1)
+                axis_x=axis_x, rp=rp, sweep=sweep, s_need=s_need, tie=tie, servo_up=True, pinion_sign=1,
+                fork_plate=True)
 
 
 def candidate_B():
@@ -781,6 +894,8 @@ def candidate_D():
         rack = rack.fuse(vcyl(lk.pivot_x, yy, 8.0, ARM_Z[0], ARM_Z[1])).removeSplitter()
         rack = rack.cut(vcyl(lk.pivot_x, yy, PIN_HOLE / 2, ARM_Z[0] - 1, ARM_Z[1] + 1))
         rack = rack.cut(vcyl(lk.pivot_x, yy, 4.6, ARM_Z[1] - 3.2, ARM_Z[1] + 1))
+    ex0, ex1 = rack_envelope(pitch_x, 1)
+    rack = rack.common(box(ex0, ex1, -500, 500, 0, 1000))
     parts["rack"] = rack
     chan, back_x, face_z = channel_housing(pitch_x, 50.0, RACK_Z[0], RACK_Z[1], servo_up=False)
     # The floor fabric sits on the ladder, so the cross rail is held with zip ties, not a cap.
@@ -903,7 +1018,8 @@ EXPECTED = [("steering_arm_L", "caster_L_fork"), ("steering_arm_R", "caster_R_fo
             ("rail_clamp_cap", "rack_housing"), ("rail_clamp_cap", "rod_bracket"),
             ("caster_L_", "caster_L_"), ("caster_R_", "caster_R_"), ("cart_", "cart_"),
             ("caster_L_fork", "cart_CornerBlocks"), ("caster_R_fork", "cart_CornerBlocks"),   # 1.5 mm by design
-            ("caster_L_stem", "cart_CornerBlocks"), ("caster_R_stem", "cart_CornerBlocks")]
+            ("caster_L_stem", "cart_CornerBlocks"), ("caster_R_stem", "cart_CornerBlocks"),
+            ("steering_arm_L", "caster_L_axle"), ("steering_arm_R", "caster_R_axle")]   # bolts swapped for longer ones
 
 
 def expected(a, b):
@@ -953,7 +1069,12 @@ def fit_check(c, ctx):
     for s in shifts:
         moved, _ = pose(c, s)
         mesh_overlap = max(mesh_overlap, moved["pinion"].common(moved[rack_key]).Volume)
-    return dict(angles=angles, clashes=clashes, near=near, mesh_overlap=round(mesh_overlap, 3))
+    fork_overlap = None
+    if c.get("fork_plate"):
+        moved, _ = pose(c, 0.0)
+        fork_overlap = round(max(moved[f"steering_arm_{k}"].common(moved[f"caster_{k}_fork"]).Volume for k in "LR"), 3)
+    return dict(angles=angles, clashes=clashes, near=near, mesh_overlap=round(mesh_overlap, 3),
+                arm_fork_overlap=fork_overlap)
 
 
 # --- output --------------------------------------------------------------------------
@@ -988,7 +1109,14 @@ def main():
         stl = {}
         for n, s in sorted(c["parts"].items()):
             stl[n] = export_stl(s, os.path.join(folder, n + ".stl"))
-        stl["fork_drill_jig"] = export_stl(jig, os.path.join(folder, "fork_drill_jig.stl"))
+        if c.get("fork_plate"):
+            stl["fork_plate_template"] = export_stl(make_fork_plate_template(c["linkage"]),
+                                                    os.path.join(folder, "fork_plate_template.stl"))
+            stale = os.path.join(folder, "fork_drill_jig.stl")
+            if os.path.exists(stale):
+                os.remove(stale)
+        else:
+            stl["fork_drill_jig"] = export_stl(jig, os.path.join(folder, "fork_drill_jig.stl"))
         fit = fit_check(c, ctx)
         lk = c["linkage"]
         info = {"parts": stl, "invalid": bad, "fit": fit, "hardware": c["hardware"],
